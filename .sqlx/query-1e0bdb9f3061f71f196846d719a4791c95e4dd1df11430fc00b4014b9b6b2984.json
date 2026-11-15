@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM synced_files WHERE folder_id = ?1 AND rel_path = ?2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "1e0bdb9f3061f71f196846d719a4791c95e4dd1df11430fc00b4014b9b6b2984"
+}

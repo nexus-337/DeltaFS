@@ -1,0 +1,146 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT folder_id, name, local_path, remote_target, mode,\n                expected_st_dev, baseline_file_count, paused_until_unix_ms,\n                state, last_error, updated_at_ms\n         FROM folders WHERE folder_id = ?1",
+  "describe": {
+    "columns": [
+      {
+        "name": "folder_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "folders",
+            "name": "folder_id"
+          }
+        }
+      },
+      {
+        "name": "name",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "folders",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "local_path",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "folders",
+            "name": "local_path"
+          }
+        }
+      },
+      {
+        "name": "remote_target",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "folders",
+            "name": "remote_target"
+          }
+        }
+      },
+      {
+        "name": "mode",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "folders",
+            "name": "mode"
+          }
+        }
+      },
+      {
+        "name": "expected_st_dev",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "folders",
+            "name": "expected_st_dev"
+          }
+        }
+      },
+      {
+        "name": "baseline_file_count",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "folders",
+            "name": "baseline_file_count"
+          }
+        }
+      },
+      {
+        "name": "paused_until_unix_ms",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "folders",
+            "name": "paused_until_unix_ms"
+          }
+        }
+      },
+      {
+        "name": "state",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "folders",
+            "name": "state"
+          }
+        }
+      },
+      {
+        "name": "last_error",
+        "ordinal": 9,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "folders",
+            "name": "last_error"
+          }
+        }
+      },
+      {
+        "name": "updated_at_ms",
+        "ordinal": 10,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "folders",
+            "name": "updated_at_ms"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "ba1cfc730ea23c97250157d3a6dd57fdb84d8bca4c9d68d996c213ce6c2c9652"
+}

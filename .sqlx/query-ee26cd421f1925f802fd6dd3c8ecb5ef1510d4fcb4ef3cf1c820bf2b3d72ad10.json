@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        UPDATE transfer_queue\n        SET    status = 'IN_PROGRESS'\n        WHERE  task_id = ?1\n               AND (status = 'PENDING' OR status = 'FAILED_RETRYING')\n               AND next_retry_ms <= ?2\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "ee26cd421f1925f802fd6dd3c8ecb5ef1510d4fcb4ef3cf1c820bf2b3d72ad10"
+}

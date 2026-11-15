@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        UPDATE transfer_queue\n        SET    status        = 'FAILED_RETRYING',\n               last_error   = ?2,\n               next_retry_ms = ?3,\n               attempt_count = attempt_count + 1\n        WHERE  task_id = ?1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "a1d6f2f924457244703c01de12fafea91f6b915bb7fdfe41914fcc525dc7c1c3"
+}

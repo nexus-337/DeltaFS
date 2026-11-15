@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        INSERT INTO synced_files\n            (folder_id, rel_path, inode, size_bytes, mtime_nsec, sha256_hex, last_synced_ms)\n        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)\n        ON CONFLICT(folder_id, rel_path) DO UPDATE SET\n            inode          = excluded.inode,\n            size_bytes     = excluded.size_bytes,\n            mtime_nsec     = excluded.mtime_nsec,\n            sha256_hex     = excluded.sha256_hex,\n            last_synced_ms = excluded.last_synced_ms\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 7
+    },
+    "nullable": []
+  },
+  "hash": "ba4493edd34e470e734f27427460fd02eaff9da5a51caa6e3caa69c18183739c"
+}

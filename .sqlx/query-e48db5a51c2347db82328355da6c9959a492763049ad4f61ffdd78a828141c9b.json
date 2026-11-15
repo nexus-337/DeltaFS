@@ -1,0 +1,98 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        SELECT folder_id, rel_path, inode, size_bytes, mtime_nsec, sha256_hex, last_synced_ms\n        FROM   synced_files\n        WHERE  folder_id = ?1 AND rel_path = ?2\n        ",
+  "describe": {
+    "columns": [
+      {
+        "name": "folder_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "synced_files",
+            "name": "folder_id"
+          }
+        }
+      },
+      {
+        "name": "rel_path",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "synced_files",
+            "name": "rel_path"
+          }
+        }
+      },
+      {
+        "name": "inode",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "synced_files",
+            "name": "inode"
+          }
+        }
+      },
+      {
+        "name": "size_bytes",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "synced_files",
+            "name": "size_bytes"
+          }
+        }
+      },
+      {
+        "name": "mtime_nsec",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "synced_files",
+            "name": "mtime_nsec"
+          }
+        }
+      },
+      {
+        "name": "sha256_hex",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "synced_files",
+            "name": "sha256_hex"
+          }
+        }
+      },
+      {
+        "name": "last_synced_ms",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "synced_files",
+            "name": "last_synced_ms"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "e48db5a51c2347db82328355da6c9959a492763049ad4f61ffdd78a828141c9b"
+}

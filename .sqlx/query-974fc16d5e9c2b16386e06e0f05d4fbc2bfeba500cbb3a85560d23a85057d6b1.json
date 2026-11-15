@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        INSERT INTO transfer_queue\n            (folder_id, rel_path, op_type, status, enqueued_at_ms)\n        SELECT\n            folder_id,\n            rel_path,\n            'UPLOAD',\n            'PENDING',\n            ?2\n        FROM dirty_paths_while_paused\n        WHERE folder_id = ?1\n        ON CONFLICT(folder_id, rel_path) DO UPDATE SET\n            status        = 'PENDING',\n            attempt_count = 0,\n            next_retry_ms = 0,\n            last_error    = NULL,\n            enqueued_at_ms = excluded.enqueued_at_ms\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "974fc16d5e9c2b16386e06e0f05d4fbc2bfeba500cbb3a85560d23a85057d6b1"
+}

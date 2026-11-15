@@ -1,0 +1,21 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        SELECT COUNT(*) AS cnt\n        FROM   transfer_queue\n        WHERE  folder_id = ?1\n               AND (status = 'PENDING' OR status = 'FAILED_RETRYING' OR status = 'IN_PROGRESS')\n        ",
+  "describe": {
+    "columns": [
+      {
+        "name": "cnt",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b07f0717cd417c9065f6b8be591c36250ec5f9807f62808f160d90e65a1c6949"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        INSERT INTO folders (folder_id, name, local_path, remote_target, mode, updated_at_ms)\n        VALUES (?1, ?2, ?3, ?4, ?5, ?6)\n        ON CONFLICT(folder_id) DO UPDATE SET\n            name          = excluded.name,\n            local_path    = excluded.local_path,\n            remote_target = excluded.remote_target,\n            mode          = excluded.mode,\n            updated_at_ms = excluded.updated_at_ms\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 6
+    },
+    "nullable": []
+  },
+  "hash": "b1b09c36f77e7d5f4ca7656c179d21a35eed623bf5d5b2d1b15e5eb1d03d8e81"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE folders SET expected_st_dev = ?2, updated_at_ms = ?3 WHERE folder_id = ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "da2f13178404213bf02376fa040d5e289d6886fbd511d84336af4d50d0d708b6"
+}

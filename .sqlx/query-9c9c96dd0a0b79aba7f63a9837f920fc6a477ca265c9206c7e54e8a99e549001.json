@@ -1,0 +1,122 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        SELECT task_id, folder_id, rel_path, op_type, status,\n               attempt_count, next_retry_ms, last_error, enqueued_at_ms\n        FROM   transfer_queue\n        WHERE  (status = 'PENDING' OR status = 'FAILED_RETRYING')\n               AND next_retry_ms <= ?1\n        ORDER  BY next_retry_ms ASC, enqueued_at_ms ASC\n        LIMIT  ?2\n        ",
+  "describe": {
+    "columns": [
+      {
+        "name": "task_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "transfer_queue",
+            "name": "task_id"
+          }
+        }
+      },
+      {
+        "name": "folder_id",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_queue",
+            "name": "folder_id"
+          }
+        }
+      },
+      {
+        "name": "rel_path",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_queue",
+            "name": "rel_path"
+          }
+        }
+      },
+      {
+        "name": "op_type",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_queue",
+            "name": "op_type"
+          }
+        }
+      },
+      {
+        "name": "status",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_queue",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "name": "attempt_count",
+        "ordinal": 5,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "transfer_queue",
+            "name": "attempt_count"
+          }
+        }
+      },
+      {
+        "name": "next_retry_ms",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "transfer_queue",
+            "name": "next_retry_ms"
+          }
+        }
+      },
+      {
+        "name": "last_error",
+        "ordinal": 7,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "transfer_queue",
+            "name": "last_error"
+          }
+        }
+      },
+      {
+        "name": "enqueued_at_ms",
+        "ordinal": 8,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "transfer_queue",
+            "name": "enqueued_at_ms"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "9c9c96dd0a0b79aba7f63a9837f920fc6a477ca265c9206c7e54e8a99e549001"
+}

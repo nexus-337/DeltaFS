@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        INSERT INTO transfer_queue\n            (folder_id, rel_path, op_type, status, attempt_count, next_retry_ms, enqueued_at_ms)\n        VALUES (?1, ?2, ?3, 'PENDING', 0, 0, ?4)\n        ON CONFLICT(folder_id, rel_path) DO UPDATE SET\n            op_type       = excluded.op_type,\n            status        = 'PENDING',\n            attempt_count = 0,\n            next_retry_ms = 0,\n            last_error    = NULL,\n            enqueued_at_ms = excluded.enqueued_at_ms\n        RETURNING task_id\n        ",
+  "describe": {
+    "columns": [
+      {
+        "name": "task_id",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "transfer_queue",
+            "name": "task_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 4
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "cdb8aa70a28f5e6a904e3451ce8e9e2e357541ed51bd76872a3287f7911d8731"
+}

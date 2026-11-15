@@ -1,0 +1,53 @@
+# Rust build artifacts
+target/
+**/*.rs.bk
+*.pdb
+
+# Local databases, WAL, and runtime state
+dev.db
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.syncd-runtime/
+sync_sample/
+
+# Local logs
+*.log
+logs/
+
+# Rclone & Cloud configuration / credentials
+rclone.conf
+*.conf
+*.pem
+*.key
+*.env
+*.env.*
+!.env.example
+*.token
+*.credentials
+
+# Socket files
+*.sock
+
+# Editor & OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Release packages & binary archives
+Final_zip/
+releases/
+*.zip
+*.tar.gz
+*.tar.xz
+
+# AI Assistant instructions & local agent rules
+GEMINI.md
+AGENTS.md
+.agents/
+

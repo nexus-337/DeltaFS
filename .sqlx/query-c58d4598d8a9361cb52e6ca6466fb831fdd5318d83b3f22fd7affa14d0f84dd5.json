@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE transfer_queue SET status = 'PENDING' WHERE status = 'IN_PROGRESS'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": []
+  },
+  "hash": "c58d4598d8a9361cb52e6ca6466fb831fdd5318d83b3f22fd7affa14d0f84dd5"
+}

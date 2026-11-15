@@ -1,0 +1,69 @@
+# syncd — Linux Cloud Sync & Offload Platform
+# Example Configuration File (~/.config/syncd/config.toml)
+
+# Path to the Unix Domain Socket for IPC with syncctl
+# Default: $XDG_RUNTIME_DIR/syncd.sock (e.g. /run/user/1000/syncd.sock)
+socket_path = "/run/user/1000/syncd.sock"
+
+# Directory for SQLite WAL database and operational state
+# Default: ~/.local/share/syncd
+state_dir = "~/.local/share/syncd"
+
+# Directory for rotating gzip logs
+# Default: ~/.local/state/syncd/logs
+log_dir = "~/.local/state/syncd/logs"
+
+# Maximum log file size before rotation (in bytes). Default: 25 MiB (26214400)
+log_max_size_bytes = 26214400
+
+# Number of rotated gzip archives to retain. Default: 10
+log_max_archives = 10
+
+# Maximum number of parallel/concurrent upload file transfers across all folders.
+# Default: 4. Accepted keys: `max_concurrent_transfers`, `parallel_transfers`, `parallel_uploads`.
+parallel_transfers = 4
+
+# Global upload bandwidth cap in bytes/sec (0 = unlimited). Default: 0
+default_bandwidth_limit_bps = 0
+
+# Debounce quiet window in milliseconds (time to wait after last modification). Default: 3000 (3s)
+debounce_quiet_ms = 3000
+
+# Debounce max wait deadline in milliseconds (starvation cap for continuous writes). Default: 60000 (60s)
+debounce_max_wait_ms = 60000
+
+# Default remote folder used when adding new sync folders via syncctl. Default: "gdrive:Backups"
+default_remote_target = "gdrive:Backups"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Monitored Folders
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Example 1: Continuous 1-way backup with non-destructive cloud trash archiving
+[[folders]]
+id = "11111111-2222-3333-4444-555555555555"
+name = "documents_backup"
+local_path = "/home/user/Documents"
+remote_target = "s3://my-cloud-bucket/backups/documents"
+mode = "continuous_backup"
+exclude_patterns = [
+    "*.tmp",
+    ".git/",
+    "target/",
+    "node_modules/",
+]
+empty_folder_protection = true
+
+# Example 2: Safe "Drop & Purge" file offloading to free local disk space
+# Uploads -> verifies remote checksum -> TOCTOU re-stat -> unlinks local file -> prunes empty directories
+[[folders]]
+id = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+name = "render_offload"
+local_path = "/home/user/Renders/Completed"
+remote_target = "gs://my-gcp-bucket/renders"
+mode = "drop_and_purge"
+exclude_patterns = [
+    "*.crdownload",
+    "*.part",
+]
+empty_folder_protection = false

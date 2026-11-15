@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        UPDATE folders\n        SET state                = ?2,\n            last_error           = ?3,\n            paused_until_unix_ms = ?4,\n            updated_at_ms        = ?5\n        WHERE folder_id = ?1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "696fab0df51833f0ff083296f78804634b8af22e35bb0f9956fdc8f5ede90d47"
+}

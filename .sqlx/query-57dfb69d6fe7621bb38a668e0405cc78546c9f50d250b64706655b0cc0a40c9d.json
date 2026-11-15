@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE folders SET baseline_file_count = ?2, updated_at_ms = ?3 WHERE folder_id = ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "57dfb69d6fe7621bb38a668e0405cc78546c9f50d250b64706655b0cc0a40c9d"
+}

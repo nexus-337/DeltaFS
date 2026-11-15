@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        DELETE FROM transfer_queue\n        WHERE folder_id = ?1 AND op_type = 'DELETE'\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "5439bdf9d8a0efdc024af3bbcb6b6da174a4cc29d9306014d9f6143347f43f48"
+}

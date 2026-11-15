@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM dirty_paths_while_paused WHERE folder_id = ?1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "b8effbdb41d48e4b620969c9eb7deeebf2e9a8b6a243d5996c25de2ba9ae21a5"
+}

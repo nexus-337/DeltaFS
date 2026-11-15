@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        SELECT folder_id\n        FROM   folders\n        WHERE  paused_until_unix_ms IS NOT NULL\n               AND paused_until_unix_ms >= 0\n               AND paused_until_unix_ms <= ?1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "name": "folder_id",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "folders",
+            "name": "folder_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "98cebc371322214a0225952a5ab1da3c27b196e1ca262d54dafd13e420ea1f2e"
+}

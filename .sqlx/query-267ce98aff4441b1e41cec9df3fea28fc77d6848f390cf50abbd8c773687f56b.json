@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n        INSERT OR IGNORE INTO dirty_paths_while_paused (folder_id, rel_path, detected_at_ms)\n        VALUES (?1, ?2, ?3)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "267ce98aff4441b1e41cec9df3fea28fc77d6848f390cf50abbd8c773687f56b"
+}
